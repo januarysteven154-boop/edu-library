@@ -1976,6 +1976,7 @@ function route(){
   if(parts[0] === "classroom") return eduClassroomOpen(app);
   if(parts[0] === "social") return eduSocialOpen(app);
   if(parts[0] === "notepad") return eduNotepadOpen(app, parts[1]);
+  if(parts[0] === "reminders") return eduRemindersOpen(app);
   return renderHome(app);
 }
 
@@ -2040,6 +2041,28 @@ function eduNotepadOpen(app,id){
     lc.src="notepad.js?v=1";
     lc.onload=go;
     lc.onerror=()=>{app.innerHTML='<div class="empty">Could not open the Notepad. Check your internet and try again.</div>';};
+    document.head.appendChild(lc);
+  }
+  document.head.appendChild(sc);
+}
+/* Reminders: small script loaded on demand (website copy first, copy bundled in the app as fallback) */
+function eduRemindersOpen(app){
+  setActiveNav("library");
+  const go=()=>{ if(window.EduReminders) window.EduReminders.open(app); else app.innerHTML='<div class="empty">The Reminders could not start. Please refresh and try again.</div>'; };
+  if(window.EduReminders)return go();
+  setHeader(`<button class="back" onclick="location.hash='#/library'">\u2190</button><h2>Reminders</h2>`);
+  app.innerHTML='<div class="empty">Loading...</div>';
+  const sc=document.createElement("script");
+  sc.src="https://edu-library-mw.edulibrary.workers.dev/reminders.js?v="+Date.now();
+  sc.onload=()=>{ if(window.EduReminders) go(); else loadLocalReminders(); };
+  sc.onerror=loadLocalReminders;
+  function loadLocalReminders(){
+    try{sc.remove();}catch(x){window.eduLog&&eduLog(x)}
+    if(window.EduReminders){go();return;}
+    const lc=document.createElement("script");
+    lc.src="reminders.js?v=1";
+    lc.onload=go;
+    lc.onerror=()=>{app.innerHTML='<div class="empty">Could not open Reminders. Check your internet and try again.</div>';};
     document.head.appendChild(lc);
   }
   document.head.appendChild(sc);
@@ -3381,7 +3404,7 @@ function renderAIMessages(streamingText){
   const sc=document.getElementById("aiScroll");if(sc)sc.scrollTop=sc.scrollHeight;
 }
 
-const GATED=["level","exams","start","library","search","ai","room","classroom","social","notepad"];
+const GATED=["level","exams","start","library","search","ai","room","classroom","social","notepad","reminders"];
 window.eduGoSignIn=function(){
   document.querySelectorAll(".aimodal,#acctTopModal,#acctModal").forEach(e=>e.remove());
   try{toggleAIHist(false);}catch(e){window.eduLog&&eduLog(e)}
@@ -3533,7 +3556,7 @@ function eduAppGuide(levelsText){
   g.push("APP GUIDE (this is the CURRENT app, version "+APP_VERSION+". If anything said earlier in this chat, or anything you remember about older versions, disagrees with this guide, the guide is correct. Never invent screens or buttons that are not listed here; if you are not sure how something works, say so and suggest the student look around the app.)");
   g.push("START: the welcome screen has a Get Started button. Students must sign in before using the app: username and a 6-digit PIN (first time they create a free account, then accept the user agreement; no email or phone number is needed). The account icon at the top right opens sign in / sign out.");
   g.push("BOTTOM TABS (left to right): "+tabs+". Library = books. Past Papers = exam papers as PDFs, grouped by level then class or course, with a search box inside each class. Exam Room = the AI Examination Room, where students practise exam questions, see their score, tap Explain with AI teacher for an explanation, and can report a wrong answer; it also works without internet once it has been opened. Settings = Reading mode (warm screen colour and strength), Language (17 Malawian languages) and About app (version).");
-  g.push("FINDING BOOKS: Library -> education level -> class -> subject (or All books) -> list of books. Books on the same subject are grouped into subject folders with an icon. In Tertiary / College, after the course category the student picks a book level: Basic, Standard, Advanced or All levels. Levels and classes: "+levelsText+". The search button (magnifier) at the top of the Library screens finds books by title, subject, author, level or class. Swiping left or right moves between Search, Library and Past Papers. Library also has Continue Reading, Recently Added and a My Downloads button. The bell (Notifications) at the top of Library lists new notices and also has a Notepad button; the Notepad is where students write their own notes: a New note button, a search box, Pin to top and Delete; notes are saved on the phone and open without internet.");
+  g.push("FINDING BOOKS: Library -> education level -> class -> subject (or All books) -> list of books. Books on the same subject are grouped into subject folders with an icon. In Tertiary / College, after the course category the student picks a book level: Basic, Standard, Advanced or All levels. Levels and classes: "+levelsText+". The search button (magnifier) at the top of the Library screens finds books by title, subject, author, level or class. Swiping left or right moves between Search, Library and Past Papers. Library also has Continue Reading, Recently Added and a My Downloads button. The bell (Notifications) at the top of Library lists new notices and also has a Notepad button and a Reminders button; the Notepad is where students write their own notes: a New note button, a search box, Pin to top and Delete; notes are saved on the phone and open without internet. Reminders lets students set a reminder with a date, time and repeat (once, every day or every week); the phone buzzes and shows a notification when it is time, even when the app is closed. New notifications in the app also buzz the phone.");
   g.push("READING AND DOWNLOADS: every book is a PDF (Word files also open). Preview opens the in-app reader, which has its own reading-mode button; Save downloads the book in one tap (Downloading % then Downloaded). Downloaded books are kept on the phone and open without internet from My Downloads. When the phone is offline the app shows an offline banner with a My Downloads link. At the top right, the three-dot button opens the reading-mode and light/dark theme buttons. The round Ask me anything button on Library, Search, Past Papers and class screens opens you (Edu AI).");
   g.push("BOOKS AND ADMIN: students cannot upload. Books and exams are added by the app owner from a private owner-only area. "+(typeof isAdmin==="function"&&isAdmin()
     ?"The person you are talking to is currently signed in to that owner area, so you may explain it to them: the last bottom tab (Settings) turns into Admin when swiped to the right twice quickly (again to turn it back); tapping Admin shows Owner Login (the owner's own email and password; never ask for or repeat the password); after login the Admin home has Dashboard (counts, every uploaded book and exam with preview and delete, duplicates), Upload PDF, Upload Exams (the exam builder and uploaded-exams list), Server (storage space per server), and a floating AI Library button for bulk uploads; Exit leaves Admin and Log out signs out."
@@ -3549,7 +3572,7 @@ function buildAppContext(){
   if(h[0]==="library")where="the Library (choosing an education level)";
   else if(h[0]==="level"&&h[1])where="the "+((LEVELS[h[1]]&&LEVELS[h[1]].label)||h[1])+" section"+(h[2]?(h[1]==="Tertiary"?", course category ":", class ")+h[2]:"")+(h[1]==="Tertiary"?((h[3]?", book level "+(h[3]==="*"?"All levels":h[3]):"")+(h[4]&&h[4]!=="*"?", subject "+h[4]:"")):(h[3]&&h[3]!=="*"?", subject "+h[3]:""));
   else if(h[0]==="search")where="Search Books";
-  else if(h[0]==="ai")where="the Edu AI chat";else if(h[0]==="room")where="the AI Examination Room";else if(h[0]==="exams")where="the Past Papers tab"+(h[1]?" ("+(((LEVELS[h[1]]&&LEVELS[h[1]].label)||h[1]))+(h[2]?", "+h[2]:"")+")":"");else if(h[0]==="settings")where="Settings";else if(h[0]==="downloads")where="My Downloads";else if(h[0]==="notepad")where="the Notepad";
+  else if(h[0]==="ai")where="the Edu AI chat";else if(h[0]==="room")where="the AI Examination Room";else if(h[0]==="exams")where="the Past Papers tab"+(h[1]?" ("+(((LEVELS[h[1]]&&LEVELS[h[1]].label)||h[1]))+(h[2]?", "+h[2]:"")+")":"");else if(h[0]==="settings")where="Settings";else if(h[0]==="downloads")where="My Downloads";else if(h[0]==="notepad")where="the Notepad";else if(h[0]==="reminders")where="Reminders";
   const pr=getProfile();
   const who=(aiName()||pr.level||pr.cls)?`ABOUT THE STUDENT: ${aiName()?"name is "+aiName()+" (from their signed-in account, never ask for it); ":""}${pr.level&&LEVELS[pr.level]?"studies at "+LEVELS[pr.level].label+"; ":""}${pr.cls?(pr.level==="Tertiary"?"course area ":"class ")+pr.cls+". ":""}Use their name now and then, and explain at a level that suits their class.`:"";
   const ln=langName();
@@ -4002,8 +4025,9 @@ window.addEventListener("hashchange", render);
 </script>
 <script>
 /* ---------- Reading mode + Settings ---------- */
-const APP_VERSION="1.8.45";
+const APP_VERSION="1.8.46";
 const APP_CHANGES=[
+ "1.8.46: New Reminders. Tap the bell, then Reminders, to set a reminder with a date, time and repeat. Your phone buzzes and shows a notification when it is time, even when the app is closed. New notifications in the app now also buzz your phone and show in the notification panel.",
  "1.8.45: The Notepad is now under the bell (Notifications) and has a new sunset look with gentle animations. Tap the bell, then Notepad.",
  "1.8.44: New Notepad to write your own notes, search them, pin the important ones to the top and delete the ones you do not need. Your notes are saved on your phone and open without internet.",
  "1.8.43: The bell (Notifications) is now a simple list. Tap a notice to go straight there: your class opens AI Classroom, Social Hub messages open Social Hub, and a new app notice opens a page with a Download button.",
@@ -4461,7 +4485,7 @@ html,body{overflow-x:clip;max-width:100%}
   window.eduCalPlace=function(){try{const h=document.getElementById("topHeader"),r=document.querySelector(".calrow");if(r&&h)r.style.top=Math.round(h.getBoundingClientRect().bottom+8)+"px";}catch(e){window.eduLog&&eduLog(e)}};
   window.addEventListener("resize",function(){window.eduCalPlace();});
   /* Small class pop-up (summary only). The full timetable stays inside AI Classroom. */
-  (function(){var st=document.createElement("style");st.textContent="#eduCalPop{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:flex-start;justify-content:flex-end;padding:112px 14px 0;background:rgba(0,0,0,.10)}#eduCalPop .cpb{width:min(300px,88vw);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(60,25,95,.34));-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.34);box-shadow:0 12px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);font-family:Roboto,'Noto Sans',sans-serif}#eduCalPop .cph{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#f9b81f;font-weight:700;letter-spacing:.3px;text-transform:uppercase}#eduCalPop .cpx{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;width:26px;height:26px;border-radius:13px;font-size:15px;line-height:26px;padding:0}#eduCalPop .cps{font-size:17px;font-weight:700;margin-top:4px}#eduCalPop .cpl{font-size:13.5px;margin-top:6px;line-height:1.4}#eduCalPop .cpr{display:block;width:100%;text-align:left;margin-top:10px;padding:11px 12px;border:1px solid rgba(255,255,255,.34);border-radius:12px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:inherit;text-shadow:inherit}#eduCalPop .cpr:active{background:rgba(255,255,255,.26)}#eduCalPop .cpk{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffc83d}#eduCalPop .cpv{display:block;font-size:15px;font-weight:700;margin-top:3px}#eduCalPop .cpq{display:block;font-size:12.5px;color:#f1e6da;margin-top:2px}#eduCalPop .cpg{width:100%;margin-top:14px;border:1px solid rgba(255,255,255,.4);border-radius:11px;padding:10px;background:linear-gradient(135deg,rgba(242,94,30,.62),rgba(249,184,31,.38));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px}#eduCalPop .cpn{margin-top:14px;border-color:rgba(249,184,31,.7);background:linear-gradient(135deg,rgba(249,184,31,.34),rgba(247,120,100,.22))}";document.head.appendChild(st);})();
+  (function(){var st=document.createElement("style");st.textContent="#eduCalPop{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:flex-start;justify-content:flex-end;padding:112px 14px 0;background:rgba(0,0,0,.10)}#eduCalPop .cpb{width:min(300px,88vw);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(60,25,95,.34));-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.34);box-shadow:0 12px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);font-family:Roboto,'Noto Sans',sans-serif}#eduCalPop .cph{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#f9b81f;font-weight:700;letter-spacing:.3px;text-transform:uppercase}#eduCalPop .cpx{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;width:26px;height:26px;border-radius:13px;font-size:15px;line-height:26px;padding:0}#eduCalPop .cps{font-size:17px;font-weight:700;margin-top:4px}#eduCalPop .cpl{font-size:13.5px;margin-top:6px;line-height:1.4}#eduCalPop .cpr{display:block;width:100%;text-align:left;margin-top:10px;padding:11px 12px;border:1px solid rgba(255,255,255,.34);border-radius:12px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:inherit;text-shadow:inherit}#eduCalPop .cpr:active{background:rgba(255,255,255,.26)}#eduCalPop .cpk{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffc83d}#eduCalPop .cpv{display:block;font-size:15px;font-weight:700;margin-top:3px}#eduCalPop .cpq{display:block;font-size:12.5px;color:#f1e6da;margin-top:2px}#eduCalPop .cpg{width:100%;margin-top:14px;border:1px solid rgba(255,255,255,.4);border-radius:11px;padding:10px;background:linear-gradient(135deg,rgba(242,94,30,.62),rgba(249,184,31,.38));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px}#eduCalPop .cptools{display:flex;gap:10px;margin-top:14px}#eduCalPop .cptools .cpr{flex:1;min-width:0;margin:0}#eduCalPop .cpn{border-color:rgba(249,184,31,.7);background:linear-gradient(135deg,rgba(249,184,31,.34),rgba(247,120,100,.22))}";document.head.appendChild(st);})();
   function cpClose(){var e=document.getElementById("eduCalPop");if(e)e.remove();}
   function cpEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function cpPick(o,keys){var src=[o,o&&o.payload,o&&o.data,o&&o.meta,o&&o.slot,o&&o.session];for(var i=0;i<src.length;i++){var x=src[i];if(!x||typeof x!=="object")continue;for(var k=0;k<keys.length;k++){var v=x[keys[k]];if(v!=null&&v!=="")return v;}}return cpDeep(o,keys);}
@@ -4484,7 +4508,7 @@ html,body{overflow-x:clip;max-width:100%}
       return row("New update","A new app is ready",u.message||"","eduUpdateOpen()");}
     function socRow(){var n=window.eduSocialCount||0;if(n<1)return "";var m=window.eduSocialMore?"99+":String(n);
       return row("Social Hub",m+" new message"+(n===1?"":"s"),"In your class room","eduCalPopClose();location.hash=\'#/social\'");}
-    function noteRow(){return '<button class="cpr cpn" type="button" onclick="eduCalPopClose();location.hash=\'#/notepad\'"><span class="cpk">📝 Notepad</span><span class="cpv">Write your own notes</span></button>';}
+    function noteRow(){return '<div class="cptools"><button class="cpr cpn" type="button" onclick="eduCalPopClose();location.hash=\'#/notepad\'"><span class="cpk">📝 Notepad</span><span class="cpv">Your notes</span></button><button class="cpr cpn" type="button" onclick="eduCalPopClose();location.hash=\'#/reminders\'"><span class="cpk">⏰ Reminders</span><span class="cpv">Never forget</span></button></div>';}
     function draw(calRow,msg){var rows=updRow()+calRow+socRow();
       var body=rows?rows+(msg?'<div class="cpl" style="font-size:12.5px">'+cpEsc(msg)+'</div>':''):'<div class="cpl">'+cpEsc(msg||"No new notifications.")+'</div>';
       cpShow(head+body+noteRow());}
@@ -4520,6 +4544,76 @@ html,body{overflow-x:clip;max-width:100%}
   [100,600,1500,3000].forEach(function(ms){setTimeout(ensure,ms);});
   setInterval(function(){ensure();if(!document.hidden&&document.querySelector(".calbtn"))load();},60000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&document.querySelector(".calbtn"))load();});
+})();
+</script>
+
+<script>
+/* Phone link (Android app only): reminders that ring when the app is closed, and new notifications that buzz the phone.
+   The Android app adds window.EduNative. In a browser nothing here runs. */
+(function(){
+  var N=window.EduNative;
+  if(!N)return;
+  var lastU=null,armed=false,armT=0,lastN=0,lastS=0;
+  function log(e){window.eduLog&&eduLog(e);}
+  function user(){try{return (window.EduAcct&&EduAcct.isIn&&EduAcct.isIn()&&EduAcct.user&&EduAcct.user())||"";}catch(e){log(e);return "";}}
+  function push(title,body,route){try{N.notifyNow(title,body,route);}catch(e){log(e);}}
+  /* the signed-in student's reminders go to the phone's alarm clock (reminders.js calls this after every change) */
+  window.eduRemSync=function(){
+    try{
+      var u=user(),out=[];
+      if(u){
+        var raw=localStorage.getItem("edu_reminders_v1_"+String(u).toLowerCase());
+        var list=raw?JSON.parse(raw):[];
+        var now=Date.now();
+        (Array.isArray(list)?list:[]).forEach(function(r){
+          if(!r||!r.id||!r.title)return;
+          var at=Number(r.at)||0,st=r.repeat==="daily"?864e5:(r.repeat==="weekly"?6048e5:0);
+          if(st){while(at<=now)at+=st;}
+          else if(at<=now)return;
+          out.push({id:String(r.id),title:String(r.title).slice(0,80),body:"EDU Library reminder",at:at,repeat:st?r.repeat:"none"});
+        });
+      }
+      N.sync(JSON.stringify(out));
+    }catch(e){log(e);}
+  };
+  /* the student tapped a notification: open its page */
+  window.eduTakeRoute=function(){
+    try{var r=String(N.takeRoute()||"");if(/^#\/[a-z]+$/.test(r))location.hash=r;}catch(e){log(e);}
+  };
+  function arm(){
+    lastN=window.eduNotesCount||0;lastS=window.eduSocialCount||0;armed=true;
+    try{
+      if(!N.canNotify()&&!localStorage.getItem("edu_perm_asked")){localStorage.setItem("edu_perm_asked","1");N.askPermission();}
+    }catch(e){log(e);}
+  }
+  function tick(){
+    try{
+      var u=user();
+      if(u!==lastU){
+        lastU=u;armed=false;clearTimeout(armT);
+        if(u)armT=setTimeout(arm,20000); /* wait for the first load so old messages do not buzz the phone */
+        window.eduRemSync();
+      }
+      if(!armed||!u)return;
+      var n=window.eduNotesCount,s=window.eduSocialCount;
+      if(typeof n==="number"){
+        if(n>lastN)push("AI Classroom","You have "+n+" new class notification"+(n===1?"":"s"),"#/classroom");
+        lastN=n;
+      }
+      if(typeof s==="number"){
+        if(s>lastS)push("Social Hub",(window.eduSocialMore?"99+":s)+" new message"+(s===1?"":"s")+" in your class room","#/social");
+        lastS=s;
+      }
+      var up=window.eduUpdate;
+      if(up&&up.latest&&localStorage.getItem("edu_push_upd")!==String(up.latest)){
+        localStorage.setItem("edu_push_upd",String(up.latest));
+        push("New update","A new EDU Library MW is ready. Tap to open.","#/library");
+      }
+    }catch(e){log(e);}
+  }
+  setInterval(tick,6000);
+  setTimeout(window.eduTakeRoute,2500);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)window.eduTakeRoute();});
 })();
 </script>
 
