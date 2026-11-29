@@ -287,8 +287,15 @@ body.light .aibar .aisend,body.light .aibar .aisend.arrow{background:linear-grad
   .bottomnav a .ic{font-size:19px;display:block;margin-bottom:2px}
   .bottomnav a.active{color:var(--navy)}
 
-/* FIX: level pages must never overflow sideways */
-.lvlpg{max-width:100%;overflow-x:hidden}
+/* FIX: class cards must never overflow sideways */
+.cgrid>.ct{min-width:0;max-width:100%;box-sizing:border-box}
+.cgrid .cx{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.cgrid .cx b{font-size:16px}
+.cgrid .co{width:40px;height:40px;font-size:19px}
+.cgrid:not(.Tertiary) .ct{gap:8px;padding:14px 10px}
+.cgrid:not(.Tertiary) .ct>i{font-size:20px}
+.lvlpg,.lvlpg .cgrid{max-width:100%;overflow-x:hidden}
+.lvlpg .cgrid{padding-left:10px!important;padding-right:10px!important;margin:0!important}
 /* AI message formatting */
 .bubble{white-space:normal!important;overflow-wrap:anywhere}
 .bubble p{margin:0 0 8px}.bubble p:last-of-type{margin-bottom:0}
@@ -327,6 +334,8 @@ option{color:#000}::placeholder{color:#7f92b8}
 .book,.badgecard,.card,.swatchrow,.bubble.assistant{background:rgba(255,255,255,.05)!important;border:1px solid var(--line)!important;backdrop-filter:blur(10px)}
 .badgecard:hover,.book:hover,.lvl-row:hover{box-shadow:0 0 20px rgba(0,229,255,.35);border-color:var(--neon)!important}
 .lvl-row{box-shadow:0 0 22px rgba(0,229,255,.16);border:1px solid rgba(255,255,255,.15)}
+.book{animation:bkIn .5s ease both}.book:nth-child(2){animation-delay:.06s}.book:nth-child(3){animation-delay:.12s}.book:nth-child(4){animation-delay:.18s}.book:nth-child(n+5){animation-delay:.24s}
+@keyframes bkIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
 .book{gap:12px}.book .meta{flex:1;min-width:0}
 .book .open,.cta,.search button{background:linear-gradient(90deg,#00C2FF,#7A5CFF)!important;color:#fff!important;border:none;text-align:center;text-decoration:none;box-shadow:0 0 14px rgba(0,194,255,.4)}
 .bottomnav{background:rgba(5,8,22,.88)!important;backdrop-filter:blur(16px);border-top:1px solid var(--line)!important}
@@ -420,52 +429,12 @@ i{font-style:normal}.wl i,.phero i,.brandline i{color:#19d3ff}
 .orb2{width:56px;height:56px;flex:none;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px}
 .lv b{display:block;font-size:19px}.lv em{font-style:normal;font-weight:600;font-size:13.5px;color:#5ee6a0}.sec em{color:#4db2ff}.ter em{color:#c39bff}.lv p{margin:4px 0 0;font-size:12.5px;opacity:.85}
 .chev{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#1E7CF2;display:flex;align-items:center;justify-content:center;font-size:22px}
-/* Class cards (night mosaic): near-black cards, white text, neon edge.
-   Colour code: the neon runs along a sunset, gold, orange, coral, pink, violet, as the classes go up.
-   Solid neon = where to start (first card). Orbiting edge = final year. Size: first class and final year are big, the rest small.
-   Motion: cards rise in as they scroll into view, the card in the middle of the screen glows brightest, a tap sends a neon ripple. */
-.mz{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:var(--u,74px);grid-auto-flow:dense;gap:10px;padding:16px 10px 26px;max-width:100%;box-sizing:border-box}
-.mz-Secondary{--u:88px}.mz-tier{--u:80px}
-.mc{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;min-width:0;padding:12px 13px;border-radius:var(--r,16px) var(--r,16px) var(--r,16px) 6px;background:#0a0610;color:#fff;text-decoration:none;filter:drop-shadow(0 0 7px rgba(var(--nx),.38));-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
-.mc:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 95% at 0% 0%,rgba(var(--nx),.2),transparent 62%);pointer-events:none}
-.mc:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--n),inset 0 0 18px rgba(var(--nx),.22);opacity:calc(.45 + var(--lit,0)*.55);pointer-events:none}
-.mc>*{z-index:1}
-.mc:active{transform:scale(.96)}
-.mc:active:after{opacity:1}
-.mc:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.m21{grid-column:span 2;--r:16px}.m22{grid-column:span 2;grid-row:span 2;--r:20px}.m31{grid-column:span 3;--r:16px}.m32{grid-column:span 3;grid-row:span 2;--r:20px}.m41{grid-column:span 4;--r:20px}.m42{grid-column:span 4;grid-row:span 2;--r:26px}.m62{grid-column:span 6;grid-row:span 2;--r:28px}
-.ml,.mn,.mh,.md{position:relative}
-.ml{font-style:normal;font-size:12.5px;font-weight:700;line-height:1.1;color:rgba(255,255,255,.86)}
-.mn{display:block;font-size:36px;font-weight:900;line-height:.9;letter-spacing:-.04em;color:#fff;text-shadow:0 0 calc(3px + var(--lit,0)*13px) rgba(var(--nx),calc(.3 + var(--lit,0)*.5))}
-.m22 .mn,.m32 .mn{font-size:60px}.m41 .mn{font-size:44px}.m42 .mn{font-size:92px}.m62 .mn{font-size:104px}
-.mt{position:absolute;top:13px;right:13px;max-width:46%;text-align:right;font-size:12px;line-height:1.35;color:rgba(255,255,255,.78)}
-.mt strong{display:block;font-weight:800;color:var(--n)}
-.m21 .mt,.m22 .mt,.m31 .mt{display:none}
-.ms{position:absolute;right:12px;bottom:11px;padding:3px 8px;border-radius:10px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.12);color:#fff}
-.mh{display:block;font-size:15px;font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:#fff}
-.m42 .mh,.m62 .mh{font-size:21px}
-.md{display:block;max-width:80%;font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.78)}
-.m22 .md,.m21 .md,.m31 .md{display:none}
-.mi{position:absolute;right:-6px;bottom:-8px;font-size:58px;line-height:1;opacity:.35;transform:rotate(-10deg) translateY(calc(var(--py,0)*1px));pointer-events:none}
-.m42 .mi,.m62 .mi{font-size:84px}
-.ns{background:var(--n);color:#0a0610}
-.ns:before{background:radial-gradient(110% 90% at 100% 0%,rgba(255,255,255,.38),transparent 60%)}
-.ns:after{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);opacity:1}
-.ns .ml,.ns .mn,.ns .mh,.ns .md,.ns .mt,.ns .mt strong,.ns .ms{color:#0a0610}
-.ns .mn{text-shadow:none}
-.ns .ms{background:rgba(10,6,16,.16)}
-.fy:before{inset:-100%;background:conic-gradient(rgba(var(--nx),.35) 0 55%,var(--n) 85%,#fff 100%);animation:mzSpin 5s linear infinite}
-.fy:after{inset:2px;box-shadow:none;opacity:1;background:radial-gradient(120% 95% at 0% 0%,rgba(var(--nx),.2),transparent 62%),#0a0610}
-.mz.js .mc:not(.in){opacity:0}
-.mz.js .mc.in{animation:mzRise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--k,0)*70ms)}
-.mz.js .mc.in .mn{animation:mzRoll .55s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--k,0)*70ms + 180ms)}
-.mrp{position:absolute;z-index:2;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--nx),.6),rgba(var(--nx),0) 65%);transform:translate(-50%,-50%) scale(.05);animation:mzRip .6s ease-out forwards}
-.ns .mrp{background:radial-gradient(circle,rgba(10,6,16,.4),rgba(10,6,16,0) 65%)}
-@keyframes mzRise{0%{opacity:0;transform:translateY(26px) scale(.94);filter:brightness(2.2) drop-shadow(0 0 7px rgba(var(--nx),.38))}100%{opacity:1;transform:none;filter:drop-shadow(0 0 7px rgba(var(--nx),.38))}}
-@keyframes mzRoll{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
-@keyframes mzRip{from{opacity:1}to{opacity:0;transform:translate(-50%,-50%) scale(1)}}
-@keyframes mzSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.fy:before{animation:none}.mz.js .mc.in,.mz.js .mc.in .mn{animation:none}.mrp{display:none}}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:16px}.cgrid.Tertiary{grid-template-columns:minmax(0,1fr)}
+.ct{position:relative;display:flex;align-items:center;gap:10px;border-radius:18px;padding:16px 12px;color:#fff;min-height:96px;border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 0 18px rgba(255,255,255,.12)}
+.co{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.cx b{display:block;font-size:17px}.cx p{margin:2px 0 0;font-size:11.5px;opacity:.92;line-height:1.35}.ct>i{margin-left:auto;font-size:24px}
+.cgrid.Secondary .ct{flex-direction:column;align-items:flex-start;min-height:190px;padding:18px}.cgrid.Secondary .ct>i{position:absolute;right:14px;top:55%}
+.sp{display:inline-block;margin-top:10px;padding:5px 10px;border:1px solid rgba(255,255,255,.5);border-radius:14px;font-size:12px}
 #aiFab{width:auto!important;height:auto!important;border-radius:26px!important;padding:9px 16px!important;background:rgba(10,20,60,.9)!important;border:2px solid #6a5cff!important;box-shadow:0 0 18px rgba(106,92,255,.7)!important;font-size:0!important}
 #aiFab::after{content:"✦ Ask me anything school related";display:block;width:150px;white-space:normal;font-size:12px;line-height:1.3;font-weight:600;color:#fff;text-align:left}
 .bottomnav{border-radius:22px 22px 0 0}
@@ -487,7 +456,7 @@ i{font-style:normal}.wl i,.phero i,.brandline i{color:#19d3ff}
 .flag i{flex:1;background-image:var(--flagimg);background-size:1600% 100%;transform-origin:left center;animation:wave 1.7s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:translateY(-4%) skewY(-7deg);filter:brightness(1.2)}50%{transform:translateY(4%) skewY(7deg);filter:brightness(.8)}}
 @keyframes glow{50%{box-shadow:0 0 28px rgba(25,211,255,.55)}}
-.lv,.go2{animation:glow 3.2s ease-in-out infinite}
+.lv,.ct,.go2{animation:glow 3.2s ease-in-out infinite}
 .lv{min-height:118px;overflow:hidden}
 .lv.pri{background:linear-gradient(90deg,#0b6b3d 34%,rgba(11,107,61,.6) 60%,rgba(11,107,61,.1)),var(--c-pri) right center/auto 100% no-repeat,#0b3d2c}
 .lv.sec{background:linear-gradient(90deg,#0e3fa8 34%,rgba(14,63,168,.6) 60%,rgba(14,63,168,.1)),var(--c-sec) right center/auto 100% no-repeat,#0d2a70}
@@ -496,8 +465,8 @@ i{font-style:normal}.wl i,.phero i,.brandline i{color:#19d3ff}
 .wl h1{text-shadow:0 0 26px rgba(25,211,255,.6)}.phero h2 i{text-shadow:0 0 16px #19d3ff}
 </style>
 <style>
-.lv,.go2{animation:none!important}
-.lv{box-shadow:0 0 16px rgba(25,211,255,.3)}
+.lv,.ct,.go2{animation:none!important}
+.lv,.ct{box-shadow:0 0 16px rgba(25,211,255,.3)}
 .go2{animation:pulse2 2.4s ease-in-out infinite!important}
 @keyframes pulse2{50%{transform:scale(1.04)}}
 header,#topHeader,.bottomnav,.book,.badgecard,.feats div{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -511,7 +480,7 @@ header,#topHeader,.bottomnav,.book,.badgecard,.feats div{backdrop-filter:none!im
 .phero{min-height:180px!important}.pt{padding:16px 0 14px 18px!important}
 .wl .tg{font-size:15px!important;color:#fff!important;font-weight:600;text-shadow:0 0 12px rgba(25,211,255,.7)}
 .orb2{background:none!important;width:64px!important;font-size:44px!important;filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
-.chev{align-self:center}
+.chev,.ct>i{align-self:center}.cgrid.Secondary .ct>i{top:50%!important;transform:translateY(-50%)}
 .lv{padding:16px!important;font-size:16px}
 .search input[placeholder^="Search"]{padding-right:44px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2319d3ff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important}
 #aiFab{background:#101a4d!important;border-color:#a08bff!important;box-shadow:0 8px 26px rgba(0,0,0,.65),0 0 20px rgba(143,123,255,.85)!important}
@@ -570,10 +539,13 @@ body.light .phw .ph::after{background:linear-gradient(0deg,#dbe7ff 0,rgba(219,23
 body.light .sub,body.light .hcard span,body.light .subrow i,body.light .subrow em{color:#4c5f8a!important}
 body.light .pv{background:#eef4ff}
 </style>
+<style>.cx b{font-size:15px;white-space:nowrap}</style>
 <style>
-/* class list page */
+/* class list: fixed hero, vertically scrollable classes */
 .lvlpg{display:flex;flex-direction:column;height:calc(100vh - 132px);height:calc(100dvh - 132px - 2*env(safe-area-inset-top,0px) - 2*env(safe-area-inset-bottom,0px));min-height:340px}
 .lvlpg .phero{flex:none}
+.lvlpg .cgrid{flex:1 1 auto;min-height:0;align-content:start;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:16px 4px 26px;margin:0 -4px;scrollbar-width:none}
+.lvlpg .cgrid::-webkit-scrollbar{display:none}
 /* AI history drawer */
 .topbar .hamb{background:none;border:none;color:#1E7CF2;font-size:25px;padding:0 4px;line-height:1;margin-left:-12px;margin-right:-2px}
 .aiov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -720,6 +692,10 @@ body.landing #app{height:100%;overflow:hidden}
 body.landing .l2{height:100%;min-height:100%!important;overflow:hidden}
 /* Level/category screens use one flowing page; only the deeper class/book screens scroll naturally. */
 .lvlpg{height:auto!important;min-height:0!important;display:block!important;overflow:visible!important}
+.lvlpg .cgrid{overflow:visible!important;height:auto!important;max-height:none!important;touch-action:auto!important}
+/* Keep the category cards compact so the level menu feels like a single screen. */
+.lvlpg .cgrid .ct{min-height:0!important;padding:11px 10px!important}
+.lvlpg .cgrid.Secondary .ct{min-height:0!important;padding:12px 12px!important}
 /* Settings page */
 .settingspage{padding-bottom:28px}
 .settingspage .setcard{max-width:none;margin:0;padding:18px}
@@ -972,7 +948,7 @@ body.sunset .lv.ter{background:linear-gradient(90deg,#a83b2a 34%,rgba(168,59,42,
 body.sunset .mot{color:#f9b81f;text-shadow:0 0 14px #f9b81f}
 body.sunset .wl h1{text-shadow:0 0 26px rgba(249,184,31,.6)}
 body.sunset .phero h2 i{text-shadow:0 0 16px #f9b81f}
-body.sunset .lv{box-shadow:0 0 16px rgba(249,184,31,.3)}
+body.sunset .lv,body.sunset .ct{box-shadow:0 0 16px rgba(249,184,31,.3)}
 body.sunset .wl .tg{text-shadow:0 0 12px rgba(249,184,31,.7)}
 body.sunset #aiFab{background:#621f5c!important;border-color:#f99f91!important;box-shadow:0 8px 26px rgba(0,0,0,.65),0 0 20px rgba(245,200,133,.85)!important}
 body.sunset .phw .ph::after{background:linear-gradient(0deg,#350f32 0,rgba(53,15,50,.55) 28%,transparent 62%)!important}
@@ -1954,7 +1930,7 @@ function bookCard(b){
     <div class="acts">${ok?`<button class="open ib" type="button" aria-label="Preview" title="Preview" onclick="previewBook('${bkey(b)}')">${IC_EYE}</button><a class="open dl ib" aria-label="Save" title="Save" href="${esc(dlUrl(b))}"${isFb(b)?` onclick="return fbDl('${bkey(b)}')"`:""}>${IC_DL}</a>`:''}</div></div>`;
 }
 
-function setHeader(html,noAcct,showSearch){ const srch=(showSearch && !noAcct && !/class="(back|hamb)"/.test(html))?`<button type="button" class="srchtop" aria-label="Search" title="Search" onclick="location.hash='#/search'">${window.eduIc?eduIc("mag"):""}</button>`:""; document.getElementById("topHeader").innerHTML = `<div class="topbar">${srch}${html}<button type="button" class="accttop"${noAcct?' style="display:none"':''} aria-label="My account" title="My account" onclick="eduOpenAccount()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.7 3.8-5.8 7.5-5.8s6.7 2.1 7.5 5.8"/></svg></button></div>`; }
+function setHeader(html,noAcct,showSearch){ const sg=document.getElementById("subjGlow"); if(sg)sg.remove(); const srch=(showSearch && !noAcct && !/class="(back|hamb)"/.test(html))?`<button type="button" class="srchtop" aria-label="Search" title="Search" onclick="location.hash='#/search'">${window.eduIc?eduIc("mag"):""}</button>`:""; document.getElementById("topHeader").innerHTML = `<div class="topbar">${srch}${html}<button type="button" class="accttop"${noAcct?' style="display:none"':''} aria-label="My account" title="My account" onclick="eduOpenAccount()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.7 3.8-5.8 7.5-5.8s6.7 2.1 7.5 5.8"/></svg></button></div>`; }
 function setActiveNav(key){ document.querySelectorAll(".bottomnav a").forEach(a=>a.classList.toggle("active", a.dataset.r===key)); }
 
 function render(){
@@ -2186,12 +2162,10 @@ function renderExams(app, level, cls){
   const l=LEVELS[level];
   if(!cls){
     setHeader(`<button class="back" onclick="location.hash='#/exams'">←</button><h2>Past Papers</h2>`);
-    const ordered=level!=="Tertiary";
-    const cards=mzGrid(l.classes,{cls:"mz-"+level,ordered,order:ordered,final:ordered,href:c=>`#/exams/${level}/${encodeURIComponent(c)}`,tag:c=>TAG[c]||"",icon:c=>TICON[c]||"📝",meta:c=>{
-      const n=all.filter(b=>inCls(b,level,c)).length;
-      return n+" paper"+(n!==1?"s":"");}});
-    app.innerHTML=`<div class="pagehead"><h2>${esc(l.label)}</h2><p>${level==="Tertiary"?"Choose a course category":"Choose a class"}</p></div>${cards}`;
-    mzBind(app);
+    const cards=l.classes.map((c,i)=>{
+      const n=all.filter(b=>inCls(b,level,c)).length, g=GR[level][i%GR[level].length];
+      return `<a class="ct" style="background:linear-gradient(135deg,${g})" href="#/exams/${level}/${encodeURIComponent(c)}"><div class="co">${level==="Tertiary"?(TICON[c]||"📝"):"📝"}</div><div class="cx"><b>${esc(c)}</b><p>${n} past paper${n!==1?"s":""}</p></div><i>›</i></a>`;}).join("");
+    app.innerHTML=`<div class="pagehead"><h2>${esc(l.label)}</h2><p>${level==="Tertiary"?"Choose a course category":"Choose a class"}</p></div><div class="cgrid ${level}">${cards}</div>`;
     return;
   }
   const bs=all.filter(b=>inCls(b,level,cls));
@@ -2253,86 +2227,34 @@ function renderLibrary(app){
   try{app.insertAdjacentHTML("afterbegin",window.eduCalRow?eduCalRow():"");if(window.eduCalPlace){eduCalPlace();setTimeout(eduCalPlace,300);}if(window.eduNotesRefresh)eduNotesRefresh();}catch(e){window.eduLog&&eduLog(e)}
 }
 
-/* Class cards: ONE mosaic for every class/category list (level page, past-paper page, tier page).
-   Ordered lists (Standard 1-8, Form 1-4, Basic/Standard/Advanced): first class and final year are big, the neon runs from gold to violet.
-   Unordered lists (Tertiary categories): sizes repeat in a fixed pattern and colours are spread so neighbours differ. */
-const MZ_STOPS=[[255,194,26],[255,122,26],[255,63,95],[255,46,154],[168,85,255]];
-const MZ_SHAPES={8:["m42","m21","m21","m22","m41","m21","m21","m62"],4:["m32","m31","m31","m62"],3:["m62","m32","m32"]};
-const MZ_CYCLE=["m42","m22","m32","m32","m22","m42"];
-function mzRamp(t){const s=Math.max(0,Math.min(1,t))*4,k=Math.min(3,Math.floor(s)),f=s-k;return MZ_STOPS[k].map((v,j)=>Math.round(v+(MZ_STOPS[k+1][j]-v)*f));}
-function mzGrid(items,o){
-  const n=items.length,spread=!o.order&&n>1&&n%5!==0;
-  return `<div class="mz ${o.cls||""}">`+items.map((c,i)=>{
-    const shape=(o.ordered&&MZ_SHAPES[n]?MZ_SHAPES[n][i]:MZ_CYCLE[i%MZ_CYCLE.length]);
-    const t=n<2?0:(spread?((i*5)%n)/(n-1):i/(n-1)),rgb=mzRamp(t);
-    const fin=!!o.final&&i===n-1,tag=o.tag?o.tag(c,i):"",meta=o.meta?o.meta(c,i):"",m=/^(.*\D)\s*(\d+)$/.exec(c);
-    const body=m
-      ?`<i class="ml">${esc(m[1].trim())}</i><b class="mn">${esc(m[2])}</b>${(fin||tag)?`<span class="mt">${fin?"<strong>Final year</strong>":""}${esc(tag)}</span>`:""}`
-      :`<b class="mh">${esc(c)}</b>${tag?`<span class="md">${esc(tag)}</span>`:""}<span class="mi" aria-hidden="true">${o.icon?o.icon(c,i):""}</span>`;
-    return `<a class="mc ${shape}${i===0?" ns":""}${fin?" fy":""}" style="--n:rgb(${rgb.join(",")});--nx:${rgb.join(",")};--i:${i}" href="${o.href(c,i)}">${body}${meta?`<span class="ms">${esc(meta)}</span>`:""}</a>`;
-  }).join("")+"</div>";
-}
-/* Class card motion: cards rise in as they scroll into view, the card nearest the middle of the screen glows brightest,
-   a tap sends a neon ripple from the finger and gives a short buzz. Switched off for people who asked their phone for less motion. */
-let mzStop=null;
-function mzBind(app){
-  if(mzStop){mzStop();mzStop=null;}
-  const root=app.querySelector(".mz");
-  if(!root)return;
-  const cards=[].slice.call(root.querySelectorAll(".mc"));
-  const calm=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
-  let io=null,raf=0;
-  if(calm||!("IntersectionObserver" in window)){
-    cards.forEach(c=>c.classList.add("in"));
-  }else{
-    root.classList.add("js");
-    io=new IntersectionObserver(es=>{
-      let k=0;
-      es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty("--k",k++);e.target.classList.add("in");io.unobserve(e.target);}});
-    },{threshold:.12});
-    cards.forEach(c=>io.observe(c));
-  }
-  const lit=()=>{
-    raf=0;
-    const vh=window.innerHeight||600;
-    cards.forEach(c=>{
-      const r=c.getBoundingClientRect(),cy=r.top+r.height/2;
-      c.style.setProperty("--lit",(1-Math.min(1,Math.abs(cy-vh*.5)/(vh*.55))).toFixed(2));
-      c.style.setProperty("--py",Math.round((cy-vh*.5)/vh*-18));
-    });
-  };
-  const kick=()=>{if(!raf)raf=requestAnimationFrame(lit);};
-  if(!calm){window.addEventListener("scroll",kick,true);window.addEventListener("resize",kick);lit();}
-  root.addEventListener("pointerdown",e=>{
-    const c=!calm&&e.target&&e.target.closest?e.target.closest(".mc"):null;
-    if(!c)return;
-    const r=c.getBoundingClientRect(),z=Math.round(Math.max(r.width,r.height)*2.4),d=document.createElement("span");
-    d.className="mrp";
-    d.style.cssText="left:"+Math.round(e.clientX-r.left)+"px;top:"+Math.round(e.clientY-r.top)+"px;width:"+z+"px;height:"+z+"px";
-    c.appendChild(d);
-    const kill=()=>{if(d.parentNode)d.parentNode.removeChild(d);};
-    setTimeout(kill,700);
-    c.addEventListener("pointercancel",kill,{once:true});
-  });
-  root.addEventListener("click",()=>{try{if(navigator.vibrate)navigator.vibrate(12);}catch(x){window.eduLog&&eduLog(x);}});
-  mzStop=()=>{window.removeEventListener("scroll",kick,true);window.removeEventListener("resize",kick);if(raf)cancelAnimationFrame(raf);if(io)io.disconnect();};
-}
 const TAG={"Standard 1":"Start your learning journey","Standard 2":"Build your knowledge","Standard 3":"Learn and grow","Standard 4":"Explore new ideas","Standard 5":"Be curious, be great","Standard 6":"Stronger skills, bigger dreams","Standard 7":"Learn today, lead tomorrow","Standard 8":"Achieve your goals","Form 1":"Build your foundation for success.","Form 2":"Expand your knowledge and gain new skills.","Form 3":"Prepare for higher opportunities.","Form 4":"Step closer to your dreams.","Engineering":"Civil, mechanical, electrical, mining and more.","IT & Computing":"Computer science, software, networks and information systems.","Health Sciences":"Medicine, nursing, pharmacy, public health and lab sciences.","Education":"Teacher training, curriculum and education management.","Business & Management":"Accounting, finance, marketing, economics and HR.","Agriculture & Natural Resources":"Crops, animals, forestry, fisheries and environment.","Sciences":"Biology, chemistry, physics, maths and statistics.","Law":"Legal studies, human rights and justice.","Humanities & Social Sciences":"Languages, history, psychology, development and public administration.","Architecture & Construction":"Architecture, surveying, planning and building.","Tourism & Hospitality":"Tourism, hotel management, wildlife and heritage.","Media & Communication":"Journalism, media, public relations and communication.","Theology":"Theology, ministry and religious studies.","Other Courses":"Every other course, plus books added before the new categories."};
 const TICON={"Engineering":"⚙️","IT & Computing":"💻","Health Sciences":"🩺","Education":"🎓","Business & Management":"💼","Agriculture & Natural Resources":"🌱","Sciences":"🔬","Law":"⚖️","Humanities & Social Sciences":"🌍","Architecture & Construction":"🏗️","Tourism & Hospitality":"🏨","Media & Communication":"🎙️","Theology":"📖","Other Courses":"📚"};
 const TERT_KEYS=[["Engineering",/\bengineer(?:ing|s)?\b/i],["IT & Computing",/\b(?:information technology|information systems?|computer science|computing|software|ict|cyber\s?security|networking)\b/i],["Health Sciences",/\b(?:medicine|medical|nursing|pharmacy|public health|midwifery|clinical|health sciences?|laboratory|biomedical)\b/i],["Business & Management",/\b(?:accounting|accountancy|finance|marketing|economics|business|commerce|banking|human resource|procurement|entrepreneurship)\b/i],["Agriculture & Natural Resources",/\b(?:agriculture|agricultural|agribusiness|forestry|fisheries|horticulture|environmental|natural resources?)\b/i],["Law",/\b(?:law|legal|llb)\b/i],["Architecture & Construction",/\b(?:architecture|surveying|construction|quantity surveying|physical planning|land management)\b/i],["Tourism & Hospitality",/\b(?:tourism|hospitality|hotel|wildlife)\b/i],["Media & Communication",/\b(?:journalism|media|public relations|communication)\b/i],["Theology",/\b(?:theology|ministry|religious studies|divinity)\b/i],["Education",/\b(?:education|teaching|teacher training)\b/i],["Sciences",/\b(?:biology|chemistry|physics|mathematics|statistics|geology|sciences?)\b/i],["Humanities & Social Sciences",/\b(?:sociology|psychology|history|linguistics|languages?|public administration|development studies|political science|social work|humanities)\b/i]];
 function tertCategory(x){for(const[c,r]of TERT_KEYS)if(r.test(x))return c;return "";}
+const GR={Primary:["#F5B400,#FF8A00","#FF7A18,#F2590C","#F0284A,#C4102F","#E01FA0,#9B2BE0","#7B3FEA,#5B2BD0","#1E7CF2,#1550D0","#12C4C4,#0A8FA8","#22C55E,#0E9F3E"],Secondary:["#1E7CF2,#0F4FD0","#22C55E,#0E9F3E","#FF9A1F,#E06A00","#8B5CFF,#5B2BD0"],Tertiary:["#8B3FE8,#5B2BD0","#1E7CF2,#0F4FD0","#22C55E,#0E9F3E","#FF9A1F,#E06A00","#8B5CFF,#5B2BD0","#12C4C4,#0A8FA8"]};
+const LV_PIC={
+ Primary:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'><circle cx='102' cy='16' r='9' fill='#FFE066'/><rect x='14' y='38' width='20' height='4' rx='2' fill='#fff'/><path d='M16 42 V78 M30 42 V78' stroke='#fff' stroke-width='3'/><path d='M22 42 L52 70' stroke='#fff' stroke-width='5' stroke-linecap='round'/><path d='M70 78 L80 34 L90 78' fill='none' stroke='#fff' stroke-width='3'/><path d='M70 34 H90' stroke='#fff' stroke-width='3'/><rect x='76' y='56' width='8' height='3' fill='#fff'/><rect x='0' y='78' width='120' height='12' fill='#fff' opacity='.35'/></svg>",
+ Secondary:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'><path d='M60 4 L72 8 L60 12 Z' fill='#FFE066'/><path d='M60 4 V26' stroke='#fff' stroke-width='2'/><path d='M18 42 L60 18 L102 42 Z' fill='#fff'/><rect x='24' y='42' width='72' height='38' fill='#fff' opacity='.92'/><rect x='54' y='58' width='12' height='22' fill='#000' opacity='.35'/><rect x='32' y='48' width='8' height='8' fill='#000' opacity='.3'/><rect x='80' y='48' width='8' height='8' fill='#000' opacity='.3'/><rect x='0' y='80' width='120' height='10' fill='#fff' opacity='.35'/></svg>",
+ Tertiary:"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'><path d='M96 6 L112 13 L96 20 L80 13 Z' fill='#FFE066'/><path d='M16 40 L60 18 L104 40 Z' fill='#fff'/><rect x='20' y='42' width='80' height='4' fill='#fff'/><rect x='26' y='46' width='5' height='28' fill='#fff' opacity='.9'/><rect x='40' y='46' width='5' height='28' fill='#fff' opacity='.9'/><rect x='54' y='46' width='5' height='28' fill='#fff' opacity='.9'/><rect x='68' y='46' width='5' height='28' fill='#fff' opacity='.9'/><rect x='82' y='46' width='5' height='28' fill='#fff' opacity='.9'/><rect x='96' y='46' width='5' height='28' fill='#fff' opacity='.9'/><rect x='16' y='74' width='88' height='5' fill='#fff'/></svg>"
+};
+function lvPic(level){const s=LV_PIC[level]||LV_PIC.Secondary;return "data:image/svg+xml,"+encodeURIComponent(s).replace(/\(/g,"%28").replace(/\)/g,"%29");}
+function setSubjGlow(s,level){
+  const pal=GR[level]||GR.Secondary;let h=0;for(const ch of subjKey(s||""))h=(h*31+ch.charCodeAt(0))|0;
+  const c=pal[Math.abs(h)%pal.length].split(",")[0];
+  let g=document.getElementById("subjGlow");
+  if(!g){g=document.createElement("div");g.id="subjGlow";g.style.cssText="position:fixed;inset:0;z-index:-1;pointer-events:none;transition:background 1s ease";document.body.prepend(g);}
+  g.style.background=`radial-gradient(circle at 50% 0%,${c}7A 0,transparent 60%),radial-gradient(circle at 100% 100%,${c}40 0,transparent 55%)`;
+}
+
 function renderLevel(app, level){
   const l=LEVELS[level], books=loadBooks(), t=l.label.split(" ");
   setHeader(`<button class="back" onclick="location.hash='#/library'">←</button><div class="brandline"><span class="bli">${LS(BOOKP)}</span><b>EDU <i>LIBRARY MW</i></b></div>`);
   setActiveNav("library");
-  const ordered=level!=="Tertiary";
-  const cards=mzGrid(l.classes,{cls:"mz-"+level,ordered,order:ordered,final:ordered,href:c=>`#/level/${level}/${encodeURIComponent(c)}`,tag:c=>TAG[c]||"",icon:c=>TICON[c]||"🎓",meta:c=>{
-    if(level!=="Secondary")return "";
-    const n=new Set(books.filter(b=>inCls(b,level,c)).map(b=>b.subject||"General")).size;
-    return n+" subject"+(n!==1?"s":"");}});
+  const cards=l.classes.map((c,i)=>{
+    const n=new Set(books.filter(b=>inCls(b,level,c)).map(b=>b.subject||"General")).size, g=GR[level][i%GR[level].length];
+    return `<a class="ct" style="background:url('${lvPic(level)}') right 8px center/46% auto no-repeat,linear-gradient(135deg,${g});box-shadow:0 0 22px ${g.split(',')[0]}99" href="#/level/${level}/${encodeURIComponent(c)}"><div class="co">${level==="Tertiary"?(TICON[c]||"🎓"):"📖"}</div><div class="cx"><b>${esc(c)}</b><p>${TAG[c]||""}</p>${level==="Secondary"?`<span class="sp">📖 ${n} Subject${n!==1?"s":""}</span>`:""}</div><i>›</i></a>`;}).join("");
   const d={Primary:"Build strong foundations for a brighter future.",Secondary:"Build your knowledge, develop your skills, achieve your goals.",Tertiary:"Gain advanced knowledge, build your career and create a brighter future."}[level];
-  app.innerHTML=`<div class="lvlpg lv-${level}"><div class="phero"><div class="pt"><h2 data-whole="${esc(l.label)}">${esc(t[0])} <i>${esc(t.slice(1).join(" "))}</i></h2><h3>${l.sub||(l.classes[0]+" – "+l.classes[l.classes.length-1])}</h3><p>${d}</p></div><div class="ph ${level.slice(0,3).toLowerCase()}">${flag()}</div></div>${cards}</div>`;
-  mzBind(app);
+  app.innerHTML=`<div class="lvlpg lv-${level}"><div class="phero"><div class="pt"><h2 data-whole="${esc(l.label)}">${esc(t[0])} <i>${esc(t.slice(1).join(" "))}</i></h2><h3>${l.sub||(l.classes[0]+" – "+l.classes[l.classes.length-1])}</h3><p>${d}</p></div><div class="ph ${level.slice(0,3).toLowerCase()}">${flag()}</div></div><div class="cgrid ${level}">${cards}</div></div>`;
 }
 
 const SUB_ICONS=[
@@ -2376,11 +2298,10 @@ function renderTiers(app, cls){
   const u=`#/level/Tertiary/${encodeURIComponent(cls)}/`;
   setHeader(`<button class="back" onclick="location.hash='#/level/Tertiary'">←</button><h2>${esc(LEVELS.Tertiary.label)}</h2>`);
   setActiveNav("library");
-  const cards=mzGrid(TIERS.map(t=>t.k),{cls:"mz-tier",ordered:true,order:true,href:k=>u+k,tag:(k,i)=>TIERS[i].d,icon:(k,i)=>TIERS[i].icon,meta:k=>{
-    const n=all.filter(b=>tierOf(b)===k).length;
-    return n+" book"+(n!==1?"s":"");}});
-  app.innerHTML=`<div class="pagehead"><h2>${esc(cls)}</h2><p>Choose the level that fits you</p></div>${cards}<div class="sublist" style="margin-top:12px"><a class="subrow" href="${u}*"><span>📚</span>All levels<i>${all.length}</i><em>›</em></a></div>`;
-  mzBind(app);
+  const cards=TIERS.map((t,i)=>{
+    const n=all.filter(b=>tierOf(b)===t.k).length;
+    return `<a class="ct" style="background:linear-gradient(135deg,${GR.Tertiary[i%GR.Tertiary.length]})" href="${u}${t.k}"><div class="co">${t.icon}</div><div class="cx"><b>${t.k}</b><p>${t.d}</p><span class="sp">📖 ${n} Book${n!==1?"s":""}</span></div><i>›</i></a>`;}).join("");
+  app.innerHTML=`<div class="pagehead"><h2>${esc(cls)}</h2><p>Choose the level that fits you</p></div><div class="cgrid Tertiary">${cards}</div><div class="sublist" style="margin-top:12px"><a class="subrow" href="${u}*"><span>📚</span>All levels<i>${all.length}</i><em>›</em></a></div>`;
 }
 function renderClass(app, level, cls, tier){
   const l=LEVELS[level], bs=loadBooks().filter(b=>inCls(b,level,cls)&&inTier(b,tier));
@@ -2399,6 +2320,7 @@ function renderSubjFolder(app, level, cls, subj, tier){
   const back=`#/level/${level}/${encodeURIComponent(cls)}`+(tier?"/"+encodeURIComponent(tier):"");
   setHeader(`<button class="back" onclick="location.hash='${back}'">←</button><h2>${esc(l.label)}</h2>`);
   setActiveNav("library");
+  setSubjGlow(fk, level);
   const label=g?(g.subs.length>1?subjTitle(fk):g.label):subjTitle(fk);
   app.innerHTML=`<div class="pagehead"><h2>${subIcon(label)} ${esc(label)}</h2><p>${esc(cls)}${tier?` • ${esc(tierName(tier))}`:""} · Choose a type</p></div>`+(g?`<div class="sublist"><a class="subrow" href="${u}${encodeURIComponent("@"+fk+"*")}"><span>📚</span>All ${esc(label)} books<i>${g.n}</i><em>›</em></a>${g.subs.map(q=>`<a class="subrow" href="${u}${encodeURIComponent(q.label)}"><span>${subIcon(q.label)}</span>${esc(q.label)}<i>${q.n}</i><em>›</em></a>`).join("")}</div>`:`<div class="empty">No books in this folder yet.</div>`);
 }
@@ -2413,6 +2335,7 @@ function renderClassBooks(app, level, cls, subj, tier){
   const backUrl = inFolder ? classUrl+"/"+encodeURIComponent("@"+fkBack) : classUrl;
   setHeader(`<button class="back" onclick="location.hash='${backUrl}'">←</button><h2>${esc(l.label)}</h2>`);
   setActiveNav("library");
+  setSubjGlow(famMode||subj, level);
   app.innerHTML = `
     <div class="banner" style="background:linear-gradient(135deg,${l.color},${l.color}CC)">
       <h2>${famMode?esc(subjTitle(famMode))+" Books":esc(cls)+" Books"}</h2><p>${esc(l.label)} → ${esc(cls)}${tier?` • ${esc(tierName(tier))}`:""}</p></div>
@@ -4120,10 +4043,8 @@ window.addEventListener("hashchange", render);
 </script>
 <script>
 /* ---------- Reading mode + Settings ---------- */
-const APP_VERSION="1.8.48";
+const APP_VERSION="1.8.46";
 const APP_CHANGES=[
- "1.8.48: Class cards now have a night look: black cards, white text and a neon edge that runs from gold to violet as the classes go up. Cards rise in as you scroll, the middle card glows brightest, and a tap sends a neon ripple and a short buzz.",
- "1.8.47: New look for the class cards. Big and small cards, with the first class and the final year standing out.",
  "1.8.46: New Reminders. Tap the bell, then Reminders, to set a reminder with a date, time and repeat. Your phone buzzes and shows a notification when it is time, even when the app is closed. New notifications in the app now also buzz your phone and show in the notification panel.",
  "1.8.45: The Notepad is now under the bell (Notifications) and has a new sunset look with gentle animations. Tap the bell, then Notepad.",
  "1.8.44: New Notepad to write your own notes, search them, pin the important ones to the top and delete the ones you do not need. Your notes are saved on your phone and open without internet.",
@@ -6090,7 +6011,8 @@ body.clsbg:not(.light) .ecr-chip,body.clsbg:not(.light) .ecr-lv{-webkit-backdrop
 @media (min-width:768px){
   .wrap{max-width:860px}
   .topbar{max-width:none}
-  .mz{--u:96px;gap:14px;max-width:640px;margin:0 auto}
+  .cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .cgrid.Tertiary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sublist{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .picks{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
   #classBooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-items:stretch}
@@ -6101,7 +6023,8 @@ body.clsbg:not(.light) .ecr-chip,body.clsbg:not(.light) .ecr-lv{-webkit-backdrop
 }
 @media (min-width:1100px){
   .wrap{max-width:1000px}
-  .mz{--u:104px}
+  .cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cgrid.Tertiary{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
 <style id="eduAnimCSS">
@@ -6501,7 +6424,7 @@ window.eduLoadOrbit=function(t){return '<div class="eduOrbitWrap" role="status">
   document.addEventListener("contextmenu",function(e){if(isLink(e.target))e.preventDefault();},true);
   document.addEventListener("dragstart",function(e){if(isLink(e.target))e.preventDefault();},true);
   var st=document.createElement("style");
-  st.textContent="a,a *{-webkit-touch-callout:none;-webkit-user-drag:none}.bottomnav a,a.lv,a.mc,a.setitem{-webkit-user-select:none;user-select:none}";
+  st.textContent="a,a *{-webkit-touch-callout:none;-webkit-user-drag:none}.bottomnav a,a.lv,a.ct,a.setitem{-webkit-user-select:none;user-select:none}";
   document.head.appendChild(st);
 })();
 </script>
