@@ -12,6 +12,7 @@ RULES FOR ANY AI OR DEVELOPER EDITING THIS FILE (Edu Library)
 7. Return the FULL updated file and check the syntax of every script block before giving it back.
 8. After EVERY app update, give the user the newest APK download link (works while he is signed in to GitHub): https://github.com/januarysteven154-boop/edu-library-android/releases/latest/download/EDU-Library-MW.apk
    Testers get the app from the MediaFire folder: https://www.mediafire.com/folder/0qt2edejpk2ku/EDU-Library-MW.apk
+9. FILE NAME RULE (the owner works only on a phone). Always give the finished file with the app version in its name: index-<APP_VERSION>.html (example: index-1.8.51.html), never plain index.html. Every new file must have a version that was not used before, so his phone does not add "(1)" and he never has to rename anything by hand. The same applies to any other file you give him (example: notepad-1.8.51.js). He uploads the numbered file to GitHub, and after about a minute it becomes the normal index.html and replaces the old one. So: do NOT rename the file inside the code, do NOT ask him to rename it, and do NOT also hand him a second copy called index.html. Bump APP_VERSION on every delivery so the file name is always new.
 -->
 <meta charset="UTF-8">
 <script>window.eduLog=function(e){try{console.debug("[edu]",(e&&e.message)||e)}catch(_){window.eduLog&&eduLog(_)}};</script>
@@ -4370,8 +4371,9 @@ window.addEventListener("hashchange", render);
 </script>
 <script>
 /* ---------- Reading mode + Settings ---------- */
-const APP_VERSION="1.8.50";
+const APP_VERSION="1.8.51";
 const APP_CHANGES=[
+ "1.8.51: Small behind-the-scenes update. Nothing changes on screen.",
  "1.8.50: The class pictures move like real life. Kids run, walk to school, swing, slide, climb and kick a ball, each with their own timing. The classroom, library and exam pictures have a teacher writing, pupils raising hands and a stamp that pops. The Form pictures keep their drawings with smoother science, globe, computer and graduation motion, and every Tertiary course has its own picture and animation. Pictures also have more colour, depth and moving light.",
  "1.8.49: Class cards are smaller and tidier. Big and small cards sit side by side in class order, with the class picture filling each card. The colour glow when opening a class is removed.",
  "1.8.48: Class cards are now one clean list. Every class picture is alive: kids swing, run, climb and play ball in Standard 1 to 4, Secondary pictures keep their look and now move, and every Tertiary course has its own picture (scales of justice for Law, an atom for Sciences, gears for Engineering and more). Opening a class floods the screen with that card colour, then fades into the page. A colour bar follows your scrolling.",
