@@ -2631,7 +2631,7 @@ function renderTiers(app, cls){
   const cards=TIERS.map((t,i)=>{
     const n=all.filter(b=>tierOf(b)===t.k).length;
     return `<a class="ct" style="background:linear-gradient(135deg,${GR.Tertiary[i%GR.Tertiary.length]});--gl:${eduGl(GR.Tertiary[i%GR.Tertiary.length])}" href="${u}${t.k}"><div class="co">${t.icon}</div><div class="cx"><b>${t.k}</b><p>${t.d}</p><span class="sp">📖 ${n} Book${n!==1?"s":""}</span></div><i>›</i></a>`;}).join("");
-  app.innerHTML=`<div class="pagehead"><h2>${esc(cls)}</h2><p>Choose the level that fits you</p></div><div class="cgrid Tertiary">${cards}</div><div class="sublist" style="margin-top:12px"><a class="subrow" href="${u}*"><span>📚</span>All levels<i>${all.length}</i><em>›</em></a></div>`;
+  app.innerHTML=`<div class="pagehead"><h2>${esc(cls)}</h2><p>Choose the level that fits you</p></div><div class="cgrid Tertiary tiers">${cards}</div><div class="sublist" style="margin-top:12px"><a class="subrow" href="${u}*"><span>📚</span>All levels<i>${all.length}</i><em>›</em></a></div>`;
 }
 function renderClass(app, level, cls, tier){
   const l=LEVELS[level], bs=loadBooks().filter(b=>inCls(b,level,cls)&&inTier(b,tier));
@@ -4373,8 +4373,9 @@ window.addEventListener("hashchange", render);
 </script>
 <script>
 /* ---------- Reading mode + Settings ---------- */
-const APP_VERSION="1.8.52";
+const APP_VERSION="1.8.53";
 const APP_CHANGES=[
+ "1.8.53: Tertiary / College level cards (Basic, Standard, Advanced) no longer overlap. Each card now grows to fit its text and book count.",
  "1.8.52: Tertiary / College course cards now use the same grid as Primary and Secondary: big and small cards side by side, with the animated course picture filling each card and the course name on top. Also a small behind-the-scenes update.",
  "1.8.50: The class pictures move like real life. Kids run, walk to school, swing, slide, climb and kick a ball, each with their own timing. The classroom, library and exam pictures have a teacher writing, pupils raising hands and a stamp that pops. The Form pictures keep their drawings with smoother science, globe, computer and graduation motion, and every Tertiary course has its own picture and animation. Pictures also have more colour, depth and moving light.",
  "1.8.49: Class cards are smaller and tidier. Big and small cards sit side by side in class order, with the class picture filling each card. The colour glow when opening a class is removed.",
@@ -6127,7 +6128,8 @@ body.sgon .book{box-shadow:inset 3px 0 0 var(--sg1),0 6px 18px rgba(0,0,0,.3)!im
 .lv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 150% at 88% 0,var(--gl,transparent) 0,transparent 62%);opacity:.35;animation:lvBreath 4.2s ease-in-out infinite}
 @keyframes lvBreath{50%{opacity:.85}}
 .cgrid .ct.hp,.lvlpg .cgrid .ct.hp{position:relative;overflow:hidden;padding:0!important;min-height:0!important;border-radius:16px}
-.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:92px;grid-auto-flow:row dense;gap:12px}
+.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:12px}
+.cgrid:not(.tiers){grid-auto-rows:92px}
 .cgrid .ct.hp.big{grid-row:span 2}
 .cgrid .ct.hp:nth-child(6n+1),.cgrid .ct.hp:nth-child(6n+4),.cgrid .ct.hp:nth-child(6n+5){grid-column:1}
 .cgrid .ct.hp:nth-child(6n+2),.cgrid .ct.hp:nth-child(6n+3),.cgrid .ct.hp:nth-child(6n){grid-column:2}
