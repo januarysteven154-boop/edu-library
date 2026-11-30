@@ -12,7 +12,7 @@ RULES FOR ANY AI OR DEVELOPER EDITING THIS FILE (Edu Library)
 7. Return the FULL updated file and check the syntax of every script block before giving it back.
 8. After EVERY app update, give the user the newest APK download link (works while he is signed in to GitHub): https://github.com/januarysteven154-boop/edu-library-android/releases/latest/download/EDU-Library-MW.apk
    Testers get the app from the MediaFire folder: https://www.mediafire.com/folder/0qt2edejpk2ku/EDU-Library-MW.apk
-9. FILE NAME RULE (the owner works only on a phone). Always give the finished file with the app version in its name: index-<APP_VERSION>.html (example: index-1.8.51.html), never plain index.html. Every new file must have a version that was not used before, so his phone does not add "(1)" and he never has to rename anything by hand. The same applies to any other file you give him (example: notepad-1.8.51.js). He uploads the numbered file to GitHub, and after about a minute it becomes the normal index.html and replaces the old one. So: do NOT rename the file inside the code, do NOT ask him to rename it, and do NOT also hand him a second copy called index.html. Bump APP_VERSION on every delivery so the file name is always new.
+9. FILE NAME RULE (the owner works only on a phone). Always give the finished file with the app version in its name: index-<APP_VERSION>.html (example: index-1.8.52.html), never plain index.html. Every new file must have a version that was not used before, so his phone does not add "(1)" and he never has to rename anything by hand. The same applies to any other file you give him (example: notepad-1.8.52.js). He uploads the numbered file to GitHub, and after about a minute it becomes the normal index.html and replaces the old one. So: do NOT rename the file inside the code, do NOT ask him to rename it, and do NOT also hand him a second copy called index.html. Bump APP_VERSION on every delivery so the file name is always new.
 -->
 <meta charset="UTF-8">
 <script>window.eduLog=function(e){try{console.debug("[edu]",(e&&e.message)||e)}catch(_){window.eduLog&&eduLog(_)}};</script>
@@ -293,8 +293,8 @@ body.light .aibar .aisend,body.light .aibar .aisend.arrow{background:linear-grad
 .cgrid .cx{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
 .cgrid .cx b{font-size:16px}
 .cgrid .co{width:40px;height:40px;font-size:19px}
-.cgrid:not(.Tertiary) .ct{gap:8px;padding:14px 10px}
-.cgrid:not(.Tertiary) .ct>i{font-size:20px}
+.cgrid .ct{gap:8px;padding:14px 10px}
+.cgrid .ct>i{font-size:20px}
 .lvlpg,.lvlpg .cgrid{max-width:100%;overflow-x:hidden}
 .lvlpg .cgrid{padding-left:10px!important;padding-right:10px!important;margin:0!important}
 /* AI message formatting */
@@ -428,7 +428,7 @@ i{font-style:normal}.wl i,.phero i,.brandline i{color:#19d3ff}
 .orb2{width:56px;height:56px;flex:none;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px}
 .lv b{display:block;font-size:19px}.lv em{font-style:normal;font-weight:600;font-size:13.5px;color:#5ee6a0}.sec em{color:#4db2ff}.ter em{color:#c39bff}.lv p{margin:4px 0 0;font-size:12.5px;opacity:.85}
 .chev{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#1E7CF2;display:flex;align-items:center;justify-content:center;font-size:22px}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-top:16px}.cgrid.Tertiary{grid-template-columns:minmax(0,1fr)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-top:16px}
 .ct{position:relative;display:flex;align-items:center;gap:10px;border-radius:18px;padding:16px 12px;color:#fff;min-height:96px;border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 0 18px rgba(255,255,255,.12)}
 .co{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
 .cx b{display:block;font-size:17px}.cx p{margin:2px 0 0;font-size:11.5px;opacity:.92;line-height:1.35}.ct>i{margin-left:auto;font-size:24px}
@@ -2353,6 +2353,8 @@ function eduScrollBarInit(){
 }
 /* Class pictures: Standard 1-4 playgrounds, Standard 5-8 school, Form 1-4 secondary school, Tertiary campus */
 const EDU_TPIC={"Engineering":"t_eng","IT & Computing":"t_it","Health Sciences":"t_hl","Education":"t_ed","Business & Management":"t_bz","Agriculture & Natural Resources":"t_ag","Sciences":"t_sc","Law":"t_law","Humanities & Social Sciences":"t_hu","Architecture & Construction":"t_ar","Tourism & Hospitality":"t_to","Media & Communication":"t_me","Theology":"t_th","Other Courses":"t_ot"};
+/* Tertiary scenes are drawn 300 wide; each card shows a 160 wide window of its scene, starting at this x */
+const EDU_TVX={"t_bz":96,"t_ar":92,"t_to":100,"t_ag":84,"t_sc":52,"t_it":80};
 const EDU_PIC_OF={"Standard 1":"swing","Standard 2":"kite","Standard 3":"climb","Standard 4":"ball","Standard 5":"school","Standard 6":"class","Standard 7":"lib","Standard 8":"exam","Form 1":"lab","Form 2":"globe","Form 3":"comp","Form 4":"grad"};
 let EDU_SN=0;
 function eduScene(k){
@@ -2378,7 +2380,7 @@ function eduScene(k){
     '<clipPath id="'+gid+'c"><circle cx="60" cy="36" r="19"/></clipPath><clipPath id="'+gid+'d"><circle cx="150" cy="32" r="22"/></clipPath>'+
     '</defs>';
   const sky=D+rc(-40,-140,240,222,U+'s)');
-  const skyT=rc(-40,-60,380,130,U+'s)');
+  const skyT=rc(-40,-140,380,215,U+'s)');
   const sheen=an("shn",0,0,'<rect x="-30" y="-140" width="22" height="240" transform="skewX(-18)" fill="'+U+'h)"/>',-2,8);
   const sheenT=an("shn",0,0,'<rect x="-30" y="-60" width="34" height="140" transform="skewX(-18)" fill="'+U+'h)" />',-3,9,0,"--w:340px");
   const sun=function(x,y,r){let rays="";for(let i=0;i<10;i++){const a=i*Math.PI/5,c=Math.cos(a),s=Math.sin(a);rays+="M"+(x+c*r*1.5).toFixed(1)+" "+(y+s*r*1.5).toFixed(1)+"L"+(x+c*r*2.1).toFixed(1)+" "+(y+s*r*2.1).toFixed(1);}
@@ -2408,7 +2410,7 @@ function eduScene(k){
     [0,w].forEach(function(o){const X=cx-r+o;c+=el(X+r*.5,cy-r*.3,r*.34,r*.22,"#5BD27F",1,-20)+el(X+r*.9,cy+r*.25,r*.22,r*.4,"#5BD27F",1,15)+el(X+r*1.45,cy-r*.1,r*.3,r*.2,"#4BC273",1,10)+el(X+r*1.7,cy+r*.5,r*.18,r*.12,"#5BD27F",1,0)});
     return ci(cx,cy,r+4,"#fff",.12)+ci(cx,cy,r,"#3FA9F5")+'<g clip-path="url('+"#"+gid+clipId+')">'+an("gs",cx-r,cy,c,0,spd,0,"--w:-"+w+"px")+'</g>'+ci(cx,cy,r,U+'b)')+'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(r*.38)+'" ry="'+r+'" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".7"/>'};
   const GEAR=function(x,y,r,teeth){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#fff" stroke-width="'+(r*.38)+'" stroke-dasharray="'+(2*Math.PI*r/teeth/2)+' '+(2*Math.PI*r/teeth/2)+'"/>'+ci(x,y,r*.76,"#fff",.92)+ci(x,y,r*.3,"#1E3A8A",.7)+ln("M"+x+" "+(y-r*.6)+"V"+(y+r*.6)+"M"+(x-r*.6)+" "+y+"H"+(x+r*.6),"#1E3A8A",r*.12,.35)};
-  const tb=D+skyT+an("kd",60,12,ci(60,10,16,"#fff",.1),-3,16)+an("kd",240,50,ci(240,48,22,"#fff",.08),-8,21)+an("cd",40,20,ci(40,16,5,"#fff",.45)+ci(46,18,4,"#fff",.45),-2,14)+an("cd",250,12,ci(250,12,5,"#fff",.4)+ci(256,14,4,"#fff",.4),-7,18)+rc(-10,58,320,10,"#000",0,.1)+rc(-10,57,320,1.4,"#fff",0,.25);
+  const tb=D+skyT+an("kd",60,12,ci(60,10,16,"#fff",.1),-3,16)+an("kd",240,50,ci(240,48,22,"#fff",.08),-8,21)+an("cd",40,20,ci(40,16,5,"#fff",.45)+ci(46,18,4,"#fff",.45),-2,14)+an("cd",250,12,ci(250,12,5,"#fff",.4)+ci(256,14,4,"#fff",.4),-7,18)+an("tw",110,-22,ci(110,-22,1.6,"#fff"),-.5,3)+an("tw",196,-48,ci(196,-48,1.4,"#FFE27A"),-1.4,3.6)+an("tw",150,-70,ci(150,-70,1.8,"#fff"),-2.2,2.8)+rc(-10,58,320,40,"#000",0,.1)+rc(-10,57,320,1.4,"#fff",0,.25);
   const glow=function(x,y,r,c){return ci(x,y,r,U+'r)',.9)};
   let s="";
   switch(k){
@@ -2594,12 +2596,12 @@ function eduScene(k){
   }
   return s+(k.indexOf("t_")===0||k==="campus"?sheenT:sheen);
 }
-function eduBig(level,i){return level!=="Tertiary"&&(i%6===0||i%6===5)?" big":"";}
+function eduBig(level,i){return (i%6===0||i%6===5)?" big":"";}
 function eduClassPic(level,cls,big){
   try{
     const k=level==="Tertiary"?(EDU_TPIC[cls]||"campus"):EDU_PIC_OF[cls];if(!k)return "";
     const t=level==="Tertiary";
-    return '<div class="cpic" aria-hidden="true"><svg viewBox="0 0 '+(t?300:160)+' '+(t?64:80)+'" preserveAspectRatio="xMidYMax '+(big?"meet":"slice")+'">'+eduScene(k)+'</svg></div>';
+    return '<div class="cpic" aria-hidden="true"><svg viewBox="'+(t?(EDU_TVX[k]||70)+' 2':'0 0')+' 160 80" preserveAspectRatio="xMidYMax '+(big?"meet":"slice")+'">'+eduScene(k)+'</svg></div>';
   }catch(e){window.eduLog&&eduLog(e);return "";}
 }
 
@@ -4371,9 +4373,9 @@ window.addEventListener("hashchange", render);
 </script>
 <script>
 /* ---------- Reading mode + Settings ---------- */
-const APP_VERSION="1.8.51";
+const APP_VERSION="1.8.52";
 const APP_CHANGES=[
- "1.8.51: Small behind-the-scenes update. Nothing changes on screen.",
+ "1.8.52: Tertiary / College course cards now use the same grid as Primary and Secondary: big and small cards side by side, with the animated course picture filling each card and the course name on top. Also a small behind-the-scenes update.",
  "1.8.50: The class pictures move like real life. Kids run, walk to school, swing, slide, climb and kick a ball, each with their own timing. The classroom, library and exam pictures have a teacher writing, pupils raising hands and a stamp that pops. The Form pictures keep their drawings with smoother science, globe, computer and graduation motion, and every Tertiary course has its own picture and animation. Pictures also have more colour, depth and moving light.",
  "1.8.49: Class cards are smaller and tidier. Big and small cards sit side by side in class order, with the class picture filling each card. The colour glow when opening a class is removed.",
  "1.8.48: Class cards are now one clean list. Every class picture is alive: kids swing, run, climb and play ball in Standard 1 to 4, Secondary pictures keep their look and now move, and every Tertiary course has its own picture (scales of justice for Law, an atom for Sciences, gears for Engineering and more). Opening a class floods the screen with that card colour, then fades into the page. A colour bar follows your scrolling.",
@@ -6125,20 +6127,21 @@ body.sgon .book{box-shadow:inset 3px 0 0 var(--sg1),0 6px 18px rgba(0,0,0,.3)!im
 .lv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 150% at 88% 0,var(--gl,transparent) 0,transparent 62%);opacity:.35;animation:lvBreath 4.2s ease-in-out infinite}
 @keyframes lvBreath{50%{opacity:.85}}
 .cgrid .ct.hp,.lvlpg .cgrid .ct.hp{position:relative;overflow:hidden;padding:0!important;min-height:0!important;border-radius:16px}
-.cgrid:not(.Tertiary){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:92px;grid-auto-flow:row dense;gap:12px}
-.cgrid:not(.Tertiary) .ct.hp.big{grid-row:span 2}
-.cgrid:not(.Tertiary) .ct.hp:nth-child(6n+1),.cgrid:not(.Tertiary) .ct.hp:nth-child(6n+4),.cgrid:not(.Tertiary) .ct.hp:nth-child(6n+5){grid-column:1}
-.cgrid:not(.Tertiary) .ct.hp:nth-child(6n+2),.cgrid:not(.Tertiary) .ct.hp:nth-child(6n+3),.cgrid:not(.Tertiary) .ct.hp:nth-child(6n){grid-column:2}
-.cgrid:not(.Tertiary) .ct.hp>.cpic{position:absolute;inset:0;margin:0;height:auto}
-.cgrid:not(.Tertiary) .ct.hp>.co{display:none}
-.cgrid:not(.Tertiary) .ct.hp>.cx{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 8px;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);z-index:2}
-.cgrid:not(.Tertiary) .ct.hp.big>.cx{top:0;bottom:auto;padding:10px 10px 22px;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent)}
-.cgrid:not(.Tertiary) .ct.hp .cx b{font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.cgrid:not(.Tertiary) .ct.hp:not(.big) .cx p,.cgrid:not(.Tertiary) .ct.hp:not(.big) .sp{display:none}
-.cgrid:not(.Tertiary) .ct.hp>i{position:absolute;right:8px;top:8px;z-index:2;width:24px;height:24px;margin:0;border-radius:50%;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:17px;font-style:normal}
-.cgrid.Tertiary .ct.hp,.lvlpg .cgrid.Tertiary .ct.hp{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:0 10px 10px!important}
-.cgrid.Tertiary .ct.hp>.cpic{grid-column:1/-1;margin:0 -10px 8px;height:66px;position:relative;overflow:hidden}
-.cgrid.Tertiary .ct.hp>i{position:static!important;transform:none!important;align-self:center}
+.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:92px;grid-auto-flow:row dense;gap:12px}
+.cgrid .ct.hp.big{grid-row:span 2}
+.cgrid .ct.hp:nth-child(6n+1),.cgrid .ct.hp:nth-child(6n+4),.cgrid .ct.hp:nth-child(6n+5){grid-column:1}
+.cgrid .ct.hp:nth-child(6n+2),.cgrid .ct.hp:nth-child(6n+3),.cgrid .ct.hp:nth-child(6n){grid-column:2}
+.cgrid .ct.hp>.cpic{position:absolute;inset:0;margin:0;height:auto}
+.cgrid .ct.hp>.co{display:none}
+.cgrid .ct.hp>.cx{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 8px;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);z-index:2}
+.cgrid .ct.hp.big>.cx{top:0;bottom:auto;padding:10px 10px 22px;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent)}
+.cgrid .ct.hp .cx b{font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.cgrid.Tertiary .ct.hp .cx{text-align:left}
+.cgrid.Tertiary .ct.hp .cx b{display:block;font-size:13px;line-height:1.18;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.cgrid.Tertiary .ct.hp.big>.cx{padding-right:34px}
+.cgrid.Tertiary .ct.hp:not(.big)>.cx{padding-right:34px}
+.cgrid .ct.hp:not(.big) .cx p,.cgrid .ct.hp:not(.big) .sp{display:none}
+.cgrid .ct.hp>i{position:absolute;right:8px;top:8px;z-index:2;width:24px;height:24px;margin:0;border-radius:50%;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:17px;font-style:normal}
 .ct.hp>.cpic svg{display:block;width:100%;height:100%}
 .ct.hp>.cpic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(0deg,rgba(0,0,0,.22),transparent)}
 .rv{opacity:0;transform:translate3d(0,22px,0) scale(.97);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rvd,0ms)}
@@ -6440,7 +6443,6 @@ body.sgon #eduSb{opacity:1}
   .wrap{max-width:860px}
   .topbar{max-width:none}
   .cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .cgrid.Tertiary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sublist{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .picks{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
   #classBooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-items:stretch}
@@ -6452,7 +6454,6 @@ body.sgon #eduSb{opacity:1}
 @media (min-width:1100px){
   .wrap{max-width:1000px}
   .cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .cgrid.Tertiary{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
 <style id="eduAnimCSS">
